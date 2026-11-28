@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using ApexDrive.Data;
 using ApexDrive.Repositories.Implementations;
 using ApexDrive.Repositories.Interfaces;
+using ApexDrive.services;
 using ApexDrive.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +21,7 @@ builder.Services.AddControllers()
 // Injeção de dependência - Veículos (Integrante 3)
 builder.Services.AddScoped<IVeiculoRepository, VeiculoRepository>();
 builder.Services.AddScoped<IVeiculoService, VeiculoService>();
+builder.Services.AddScoped<IMarcaService,MarcaDatabaseService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

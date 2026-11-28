@@ -3,7 +3,7 @@ using ApexDrive.models;
 
 namespace ApexDrive.services;
 
-public class MarcaService : IMarcaService
+public class MarcaService
 {
     private static List<Marca> marcas = new List<Marca>();
 

@@ -3,10 +3,12 @@ using ApexDrive.models;
 
 namespace ApexDrive.services;
 
-public interface IMarcaService
+public interface IMarcaService 
 {
     List<Marca> ListarMarcas();
     Marca? ObterPorId(int id);
+    Marca? BuscarPorNome(string nomeMarca);
     void Adicionar(Marca novamarca);
-    void Atualizar(Marca marcaAtualizado);
+    bool Atualizar(Marca marcaAtualizado);
+    bool RemoverPorId(int id);
 }
