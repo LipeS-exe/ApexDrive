@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // IgnoreCycles evita loop infinito no JSON (Marca -> Veiculos -> Marca...)
 builder.Services.AddControllers()
@@ -23,16 +23,22 @@ builder.Services.AddScoped<IVeiculoRepository, VeiculoRepository>();
 builder.Services.AddScoped<IVeiculoService, VeiculoService>();
 builder.Services.AddScoped<IMarcaService,MarcaDatabaseService>();
 
+// Injeção de dependência -  Opcionais (Integrante 2)
+builder.Services.AddScoped<IOpcionalRepository, OpcionalRepository>();
+builder.Services.AddScoped<IOpcionaisService, OpcionaisService>();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+// Em desenvolvimento, habilita a página do Swagger em /swagger
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+	app.UseSwagger();
+	app.UseSwaggerUI();
 }
+
 app.UseHttpsRedirection();
 
 app.MapControllers();
