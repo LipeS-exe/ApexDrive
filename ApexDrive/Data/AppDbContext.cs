@@ -10,9 +10,9 @@ public class AppDbContext : DbContext
     {
     }
 
-    public DbSet<Marca> Marcas { get; set; }
+    public DbSet<Marca> Marcas => Set<Marca>();
     public DbSet<Opcional> Opcionais => Set<Opcional>();
-	public DbSet<Veiculo> Veiculos { get; set; }
+    public DbSet<Veiculo> Veiculos => Set<Veiculo>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
