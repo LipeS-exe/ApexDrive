@@ -1,6 +1,6 @@
 ﻿using ApexDrive.Models;
 
-namespace ApexDrive.Services;
+namespace ApexDrive.Repositories.Interfaces;
 
 public interface IOpcionalRepository
 {

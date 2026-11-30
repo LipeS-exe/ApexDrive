@@ -1,4 +1,5 @@
 ﻿using ApexDrive.Models;
+using ApexDrive.Repositories.Interfaces;
 
 namespace ApexDrive.Services;
 
