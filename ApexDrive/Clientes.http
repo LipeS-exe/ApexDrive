@@ -1,0 +1,66 @@
+# Testes do módulo de Clientes (Integrante 4 - Higor)
+# Não depende de Marca, Opcional nem Veículo. Só o histórico de propostas depende do módulo de Propostas.
+
+@host = http://localhost:5021
+
+### Listar todos -> 200
+GET {{host}}/api/clientes
+
+### Cadastrar -> 201 (o CPF é gravado só com números)
+POST {{host}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva",
+  "cpf": "123.456.789-09",
+  "telefone": "14999999999",
+  "email": "maria@email.com"
+}
+
+### Cadastrar com o mesmo CPF (mesmo escrito sem pontos) -> 400 (RN01)
+POST {{host}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Outra Maria",
+  "cpf": "12345678909",
+  "telefone": "14888888888",
+  "email": "outra@email.com"
+}
+
+### Cadastrar com CPF de tamanho errado -> 400
+POST {{host}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Joao",
+  "cpf": "123",
+  "telefone": "14777777777",
+  "email": "joao@email.com"
+}
+
+### Cadastrar sem nome -> 400 (validação [Required])
+POST {{host}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "",
+  "cpf": "98765432100"
+}
+
+### Buscar por id -> 200 com "propostas" (ou 404 se não existir)
+GET {{host}}/api/clientes/1
+
+### Atualizar só o nome (mantendo o CPF) -> 204
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva Santos",
+  "cpf": "12345678909",
+  "telefone": "14999999999",
+  "email": "maria@email.com"
+}
+
+### Excluir -> 204 (404 se não existir, 400 se o cliente tiver propostas)
+DELETE {{host}}/api/clientes/1

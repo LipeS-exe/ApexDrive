@@ -22,6 +22,38 @@ namespace ApexDrive.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("ApexDrive.Models.Cliente", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Cpf")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Telefone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Cpf")
+                        .IsUnique();
+
+                    b.ToTable("Clientes");
+                });
+
             modelBuilder.Entity("ApexDrive.Models.Opcional", b =>
                 {
                     b.Property<int>("Id")
@@ -83,6 +115,8 @@ namespace ApexDrive.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
 
                     b.HasIndex("VeiculoId");
 
@@ -176,6 +210,12 @@ namespace ApexDrive.Migrations
 
             modelBuilder.Entity("ApexDrive.Models.PropostaVenda", b =>
                 {
+                    b.HasOne("ApexDrive.Models.Cliente", null)
+                        .WithMany("Propostas")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ApexDrive.Models.Veiculo", "Veiculo")
                         .WithMany("Propostas")
                         .HasForeignKey("VeiculoId")
@@ -209,6 +249,11 @@ namespace ApexDrive.Migrations
                         .HasForeignKey("VeiculosId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ApexDrive.Models.Cliente", b =>
+                {
+                    b.Navigation("Propostas");
                 });
 
             modelBuilder.Entity("ApexDrive.Models.Veiculo", b =>

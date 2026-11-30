@@ -14,6 +14,7 @@ public class AppDbContext : DbContext // DbContext é o ORM
     public DbSet<Opcional> Opcionais => Set<Opcional>();
     public DbSet<Veiculo> Veiculos => Set<Veiculo>();
     public DbSet<PropostaVenda> Propostas { get; set; }
+    public DbSet<Cliente> Clientes => Set<Cliente>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -51,6 +52,18 @@ public class AppDbContext : DbContext // DbContext é o ORM
         modelBuilder.Entity<PropostaVenda>().Property(p => p.ValorProposta).HasPrecision(18, 2);
         modelBuilder.Entity<PropostaVenda>().Property(p => p.ValorEntrada).HasPrecision(18, 2);
         modelBuilder.Entity<PropostaVenda>().Property(p => p.ValorParcela).HasPrecision(18, 2);
+
+        modelBuilder.Entity<Cliente>()
+            .HasIndex(c => c.Cpf)
+            .IsUnique();
+
+        modelBuilder.Entity<Cliente>()
+            .HasMany(c => c.Propostas)
+            .WithOne()
+            .HasForeignKey(p => p.ClienteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+
 
 
 
