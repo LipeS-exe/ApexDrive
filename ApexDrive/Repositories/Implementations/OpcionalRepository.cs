@@ -36,7 +36,7 @@ namespace ApexDrive.Repositories.Implementations;
 
 		public void Adicionar(Opcional opcional)
 		{
-			_context.Opcionais.Remove(opcional);
+			_context.Opcionais.AddAsync(opcional);
 		}
 
 		public void Remover(Opcional opcional)
