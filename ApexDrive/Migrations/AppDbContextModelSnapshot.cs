@@ -43,6 +43,52 @@ namespace ApexDrive.Migrations
                     b.ToTable("Opcionais");
                 });
 
+            modelBuilder.Entity("ApexDrive.Models.PropostaVenda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("DataAprovacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("DataProposta")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("QuantidadeParcelas")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("ValorEntrada")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<decimal>("ValorParcela")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<decimal>("ValorProposta")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<int>("VeiculoId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VeiculoId");
+
+                    b.ToTable("Propostas");
+                });
+
             modelBuilder.Entity("ApexDrive.Models.Veiculo", b =>
                 {
                     b.Property<int>("Id")
@@ -128,6 +174,17 @@ namespace ApexDrive.Migrations
                     b.ToTable("VeiculoOpcional", (string)null);
                 });
 
+            modelBuilder.Entity("ApexDrive.Models.PropostaVenda", b =>
+                {
+                    b.HasOne("ApexDrive.Models.Veiculo", "Veiculo")
+                        .WithMany("Propostas")
+                        .HasForeignKey("VeiculoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Veiculo");
+                });
+
             modelBuilder.Entity("ApexDrive.Models.Veiculo", b =>
                 {
                     b.HasOne("ApexDrive.models.Marca", "Marca")
@@ -152,6 +209,11 @@ namespace ApexDrive.Migrations
                         .HasForeignKey("VeiculosId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ApexDrive.Models.Veiculo", b =>
+                {
+                    b.Navigation("Propostas");
                 });
 
             modelBuilder.Entity("ApexDrive.models.Marca", b =>

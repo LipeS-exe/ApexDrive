@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ApexDrive.Data;
 
-public class AppDbContext : DbContext
+public class AppDbContext : DbContext // DbContext é o ORM
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
     public DbSet<Marca> Marcas { get; set; }
     public DbSet<Opcional> Opcionais { get; set; }
     public DbSet<Veiculo> Veiculos { get; set; }
+    public DbSet<PropostaVenda> Propostas { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -36,5 +37,22 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Veiculo>()
             .HasIndex(v => v.Placa)
             .IsUnique();
+
+
+        // 1:N -> um veiculo pode ter várias propostas, mas uma proposta só pode ser de um veículo
+        // Restrict: não deixa apagar um veículo que tem proposta
+        modelBuilder.Entity<PropostaVenda> ()
+            .HasOne(p => p.Veiculo)
+            .WithMany(v => v.Propostas)
+            .HasForeignKey(p => p.VeiculoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Valores em Dinheiro, até 18 dígitos, sendo 2 casas decimais (centavos)
+        modelBuilder.Entity<PropostaVenda>().Property(p => p.ValorProposta).HasPrecision(18, 2);
+        modelBuilder.Entity<PropostaVenda>().Property(p => p.ValorEntrada).HasPrecision(18, 2);
+        modelBuilder.Entity<PropostaVenda>().Property(p => p.ValorParcela).HasPrecision(18, 2);
+
+
+
     }
 }

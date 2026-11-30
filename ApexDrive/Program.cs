@@ -21,7 +21,12 @@ builder.Services.AddControllers()
 // Injeção de dependência - Veículos (Integrante 3)
 builder.Services.AddScoped<IVeiculoRepository, VeiculoRepository>();
 builder.Services.AddScoped<IVeiculoService, VeiculoService>();
-builder.Services.AddScoped<IMarcaService,MarcaDatabaseService>();
+builder.Services.AddScoped<IMarcaService, MarcaDatabaseService>();
+
+// Injeção de dependência - Claculadora de Juros (Integrante 5 - Felipe Moura)
+builder.Services.AddTransient<ICalculadoraJurosService, CalculadoraJurosService>();
+builder.Services.AddScoped<IPropostaRepository, PropostaRepository>();
+builder.Services.AddScoped<IPropostaService, PropostaService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

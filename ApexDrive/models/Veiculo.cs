@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using ApexDrive.models;
 
 namespace ApexDrive.Models;
@@ -35,6 +36,6 @@ public class Veiculo
     // N:N com Opcional -> o EF cria a tabela de ligação VeiculoOpcional
     public ICollection<Opcional> Opcionais { get; set; } = new List<Opcional>();
 
-    // 1:N com PropostaVenda -> liberar quando o Integrante 5 criar a classe PropostaVenda
-    // public ICollection<PropostaVenda> Propostas { get; set; } = new List<PropostaVenda>();
+    [JsonIgnore]
+    public ICollection<PropostaVenda> Propostas { get; set; } = new List<PropostaVenda>();
 }
